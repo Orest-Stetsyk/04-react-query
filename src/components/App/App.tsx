@@ -16,7 +16,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState(1);
   const [query, setQuery] = useState('');
 
-  const {data, isLoading, isError} = useQuery({
+  const {data, isLoading, isError, isSuccess} = useQuery({
     queryKey: ['movies', query , currentPage],
     queryFn: () => fetchMovies(query , currentPage),
     enabled: query !=='',
@@ -24,10 +24,10 @@ export default function App() {
   });
 
   useEffect(() => {
-    if (!isLoading && query !== "" && data?.results.length === 0) {
+    if (!isLoading && query !== "" && isSuccess && data?.results.length === 0) {
       toast.error("No movies found for your request.");
     }
-  }, [data, query, isLoading]);
+  }, [data, query, isLoading, isSuccess]);
 
   const totalPages = data?.total_pages ?? 0;
 
